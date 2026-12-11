@@ -1,0 +1,62 @@
+---
+title: "Scanning Investigation"
+weight: 1
+tactic: "Reconnaissance"
+pair: "/detection-engineering/scanning-detection/"
+---
+
+## Internal and External Scanning Alerts
+
+In this section, I will be covering the general use for SMBv1 and how the technology functions.
+
+To begin this section, lets start with a scanning alert and talk about the what the alert means for us. Often times when working in Security Operations or Incident Response, we may be tasked with investigating alerts in which we are not 100% sure of the detection logic. In this section, we will cover investigating scanning alerts and how you may choose to approach this given your visibility.  To begin with, what is scanning? Scanning can be seen in various scenarios like vulnerability scanning, where a team is trying to identify where their systems are weak. Port scanning to understand what services are being offered on critical infrastructure. IP scanning to map out a network for a network diagram. These are all examples of intended use cases of scanning. On the flip side, adversaries can also utilize these techniques to better understand where a particular network can be exploited.  Let’s dive into an alert generated in my lab, and talk about different ways we can approach this type of alert.
+
+## External Scanning Alert
+
+![newalert](images/newalert.webp)
+
+So now that we have this “external” scanning alert, lets ask ourselves the following:
+
+- What do I do now?
+
+- What is the importance of this alert?
+
+- How can I confirm this is a true positive?
+
+- Do I have to care about this alert?
+
+As you are reading this, you may consider why I even asked these questions. I mean it’s an alert right? It must be worth looking into, it must be important.  Unfortunately nothing could be farther from the truth. As you progress through your career, you will begin to notice there are strong, high fidelity alerts. Alerts that will cause you to sit up in your chair and stop browsing reddit. There are also alerts which have little to no value, and can be described as low fidelity. Many analysts call these alerts “trash”, ever so lovingly.  We will investigate our first trash alert, and speak about the things we would look at to review such an alert.  Why is this alert trash? This alert is trash because the logic of this alert is set to fire whenever an externally facing web server is sent traffic over HTTP, and the user agent contains “Nmap”. There are no other qualifiers for this alert to be generated aside from those two facts. This is a problem because web servers are in nature internet facing. It is designed to be talked to over port 80 and 443. There are any number of devices sitting on the internet constantly scanning for low hanging fruit to exploit and Nmap just happens to be a wonderful free tool anybody can download and use to accomplish that goal. If a device has scanned your device with NMAP 300 times, this alert is designed to pop 300 times quickly showing the analyst the lack of fidelity and value.  To begin with, due to the nature of the scanning alert we will have device A scanning device B. We just need to identify which device is labeled as the culprit here.  Even if we do not know the nature of how the alert is written (which will be the case most times you see an alert for the first time), based on the name of the alert, lets look for any user agents that would have Nmap within the name. You may also be wondering how we would even know of such a field. This is also tribal knowledge that somebody training you would tell you, or something you have labbed out. You can also refer to your SIEMs documentation for different types of available fields.
+
+![capture](images/capture.webp)
+
+In this instance we were able to identify a field named user_agent.original which indicates to us what type of user agent the user has used to talk to our web server over port 80.  Do not focus on remembering the name of the field or the syntax of the query. Each SIEM will have its own way it wants to do the thing, and no interview during my experience has ever asked for specific command line syntax for SIEM queries. It has always been important to talk about what you would look for (the user agent in this case), and why you would do that (the alert fired and I needed a place to start).  In the screenshot above we can see that the Nmap scripting engine within the user agent field, and the source is 192.168.2.136. Keep in mind this is supposed to emulating external traffic, so feel free to make up anything that you would like.
+
+![ip to and from](images/ip-to-and-from.webp)
+
+The next step on our investigation is more closely investigating the activity between the scanning device and web server which explains the filters above. We want all traffic originating from the scanning device, and all traffic where the destination is our web server.  So now that we have identified the trash, what can we gather from it? Please see the blow screenshots.
+
+![http response codes](images/http-response-codes.webp)
+
+![post get](images/post-get.webp)
+
+![port](images/port.webp)
+
+I added these particular screenshots because these are the first things I always look for in terms of investigating HTTP traffic. The two data points of the HTTP response codes, and the request methods, and any other ports targeted on the web server will allow me to quickly identify the most pertinent information to my investigation.  The first two will help me identify if any of the web scanning had more intrusive successful attempts, or if this was all general scanning. For what its worth, even if the response code is an HTTP 40\*, this is still useful information to a threat actor as it is telling them what is or is not available.  Using this, lets look at HTTP 200 response codes that tell the us if a request to the web server was successful. Within the screenshot, this tell us that the scanner was able to successfully request and load the web page of http://192.168.2.211/ which is the root directory.
+
+![success scanning](images/success-scanning.webp)
+
+![root directory](images/root-directory.webp)
+
+![root page web server](images/root-page-web-server.webp)
+
+Screenshots included so that we can see what exactly the scanner saw then it created the GET requests in this group of screenshots.  Based on the successful web scanning attempts within our logs, I am not too concerned with the web scanner being able to reach this page. Keep in mind this is also an external web server so even normal users would be able to generate this traffic, without the Nmap user agent.  At this point in our investigation, we have identified the following:
+
+- The source of the scanning
+
+- Likely the reason the alert fired
+
+- Source IP originates externally
+
+- Successful requests (HTTP response codes 20\*)
+
+Based on this information already, I would proceed to close this alert out. There is also a very strong chance that myself, and other analysts working within the same environment would close this alert out prior to any investigation if we have seen the alert fire too often, or recognize the source IP.  In future lessons, I will be going over more in depth web scanning, but likely framing it more specifically to the types of attacks that are being scanned for due to how much work it takes to create the environments, get screenshots, and elaborate on my mindset and findings.

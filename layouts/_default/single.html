@@ -1,0 +1,33 @@
+{{ define "main" }}
+<article class="writeup sec-{{ .Section }}">
+  <header class="page-head">
+    {{ with .Parent }}{{ if not .IsHome }}<p class="crumb"><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>{{ end }}{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{ if or .Params.tactic .Params.port }}
+    <p class="facts">
+      {{ with .Params.tactic }}<span class="tactic">{{ . }}</span>{{ end }}
+      {{ with .Params.port }}<span class="port">{{ . }}</span>{{ end }}
+    </p>
+    {{ end }}
+    {{ with .Params.pair }}{{ with site.GetPage . }}
+    <p class="pair">{{ if eq $.Section "security-operations" }}Detection for this activity{{ else }}Investigation of this activity{{ end }}: <a href="{{ .RelPermalink }}">{{ .Title }}</a></p>
+    {{ end }}{{ end }}
+  </header>
+  <div class="prose">
+    {{ .Content }}
+  </div>
+  {{ if and .Parent (not .Parent.IsHome) }}
+  {{ $pages := .Parent.Pages.ByWeight }}
+  {{ $prev := "" }}{{ $next := "" }}{{ $found := false }}
+  {{ range $pages }}
+    {{ if $found }}{{ if not $next }}{{ $next = . }}{{ end }}
+    {{ else if eq .RelPermalink $.RelPermalink }}{{ $found = true }}
+    {{ else }}{{ $prev = . }}{{ end }}
+  {{ end }}
+  <nav class="pager" aria-label="More in {{ .Parent.Title }}">
+    {{ with $prev }}<a class="prev" href="{{ .RelPermalink }}"><span>Previous</span>{{ .Title }}</a>{{ end }}
+    {{ with $next }}<a class="next" href="{{ .RelPermalink }}"><span>Next</span>{{ .Title }}</a>{{ end }}
+  </nav>
+  {{ end }}
+</article>
+{{ end }}

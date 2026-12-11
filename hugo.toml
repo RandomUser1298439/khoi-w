@@ -1,0 +1,32 @@
+baseURL = "https://randomuser1298439.github.io/khoi-w/"
+languageCode = "en-us"
+title = "Khoi Wieringa"
+enableRobotsTXT = true
+
+[params]
+  description = "Security operations, detection engineering, and protocol writeups by Khoi Wieringa."
+
+[markup.goldmark.renderer]
+  unsafe = false
+[markup.highlight]
+  noClasses = false
+  style = "github"
+
+[[menu.main]]
+  name = "Baseline"
+  pageRef = "/baseline"
+  weight = 1
+[[menu.main]]
+  name = "Investigations"
+  pageRef = "/security-operations"
+  weight = 2
+[[menu.main]]
+  name = "Detections"
+  pageRef = "/detection-engineering"
+  weight = 3
+[[menu.main]]
+  name = "About"
+  pageRef = "/about"
+  weight = 4
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false

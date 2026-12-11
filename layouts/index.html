@@ -1,0 +1,38 @@
+{{ define "main" }}
+{{ $inv := where site.RegularPages "Section" "security-operations" }}
+{{ $base := (site.GetPage "/baseline").Pages.ByWeight }}
+<section class="hero">
+  <h1>Khoi Wieringa</h1>
+  <p class="lede">Cybersecurity practitioner working across security operations, detection engineering, security engineering and digital forensics. These are my writeups: how the protocols behave, how the activity gets investigated, and how it gets detected.</p>
+</section>
+
+<section class="matrix" aria-labelledby="matrix-h">
+  <h2 id="matrix-h">Investigate it, then detect it</h2>
+  <p class="section-note">Each attack technique has two writeups: the investigation that works the activity, and the detection built to catch it next time. Rows follow the attack from first contact to persistence.</p>
+  <table>
+    <thead>
+      <tr><th scope="col">Tactic</th><th scope="col" class="inv">Investigation</th><th scope="col" class="det">Detection</th></tr>
+    </thead>
+    <tbody>
+      {{ range $inv.ByWeight }}
+        {{ $det := site.GetPage .Params.pair }}
+        <tr>
+          <th scope="row">{{ .Params.tactic }}</th>
+          <td class="inv"><a href="{{ .RelPermalink }}">{{ .Title }}</a></td>
+          <td class="det">{{ with $det }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</td>
+        </tr>
+      {{ end }}
+    </tbody>
+  </table>
+</section>
+
+<section class="baseline" aria-labelledby="base-h">
+  <h2 id="base-h">Baseline technical knowledge</h2>
+  <p class="section-note">How the common protocols work on the wire, with packet captures. Start with the <a href="{{ (site.GetPage "/baseline/read-me").RelPermalink }}">read me</a> to see how much of this section applies to you.</p>
+  <ul class="protocols">
+    {{ range $base }}{{ if .Params.port }}
+      <li><a href="{{ .RelPermalink }}"><span class="proto">{{ .Title }}</span><span class="port">{{ .Params.port }}</span></a></li>
+    {{ end }}{{ end }}
+  </ul>
+</section>
+{{ end }}
