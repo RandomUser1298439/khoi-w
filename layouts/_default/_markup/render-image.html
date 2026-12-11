@@ -1,1 +1,1 @@
-<figure><a href="{{ .Destination | safeURL }}"><img src="{{ .Destination | safeURL }}" alt="{{ .Text }}" loading="lazy"></a></figure>
+<figure><a href="{{ .Destination | safeURL }}"><img src="{{ .Destination | safeURL }}" alt="{{ .Text }}" loading="lazy"></a>{{ with .Title }}<figcaption>{{ . }}</figcaption>{{ else }}{{ if and .Text (ne .Text "screenshot") }}<figcaption>{{ .Text }}</figcaption>{{ end }}{{ end }}</figure>

@@ -1,4 +1,4 @@
 ---
-title: "Microsoft: AD, Entra and Windows"
+title: "Microsoft: Active Directory and Entra"
 weight: 5
 ---

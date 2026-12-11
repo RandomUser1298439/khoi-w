@@ -1,4 +1,4 @@
 ---
-title: "DFIR"
+title: "DFIR: Investigations"
 weight: 1
 ---

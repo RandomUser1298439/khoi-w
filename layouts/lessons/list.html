@@ -1,0 +1,63 @@
+{{ define "main" }}
+{{ $root := site.GetPage "/lessons" }}
+{{ $isRoot := eq .RelPermalink $root.RelPermalink }}
+{{ $isTrack := and (not $isRoot) (eq .Parent.RelPermalink $root.RelPermalink) }}
+
+<header class="lesson-head list-head">
+  {{ if not $isRoot }}
+  <nav class="trail" aria-label="Breadcrumb">
+    <a href="{{ $root.RelPermalink }}">Lessons</a>
+    {{ if not $isTrack }}<span aria-hidden="true">/</span><a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a>{{ end }}
+  </nav>
+  {{ end }}
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.summary }}<p class="lede">{{ . }}</p>{{ end }}
+</header>
+
+{{ if $isRoot }}
+  <div class="tracks">
+    {{ range .Sections.ByWeight }}
+    <section class="track">
+      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      {{ with .Params.summary }}<p class="track-sum">{{ . }}</p>{{ end }}
+      {{ range .Sections.ByWeight }}
+      <div class="topic-block">
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <ul class="lesson-links" role="list">
+          {{ range .Pages.ByWeight }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+        </ul>
+      </div>
+      {{ end }}
+    </section>
+    {{ end }}
+  </div>
+
+{{ else if $isTrack }}
+  <div class="track-layout">
+    {{ with .Content }}
+    <aside class="philosophy">
+      {{ . }}
+    </aside>
+    {{ end }}
+    <div class="topics">
+      {{ range .Sections.ByWeight }}
+      <section class="topic-card">
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        <ol class="lesson-rows" role="list">
+          {{ range .Pages.ByWeight }}
+          <li><a href="{{ .RelPermalink }}"><span class="t">{{ .Title }}</span>{{ with .Params.summary }}<span class="s">{{ . }}</span>{{ end }}</a></li>
+          {{ end }}
+        </ol>
+      </section>
+      {{ end }}
+    </div>
+  </div>
+
+{{ else }}
+  <ol class="lesson-rows topic-page" role="list">
+    {{ range .Pages.ByWeight }}
+    <li><a href="{{ .RelPermalink }}"><span class="t">{{ .Title }}</span>{{ with .Params.summary }}<span class="s">{{ . }}</span>{{ end }}</a></li>
+    {{ end }}
+  </ol>
+{{ end }}
+{{ end }}

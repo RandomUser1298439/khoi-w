@@ -1,0 +1,49 @@
+{{ define "main" }}
+{{ $topic := .Parent }}
+{{ $track := $topic.Parent }}
+<article class="lesson">
+  <header class="lesson-head">
+    <nav class="trail" aria-label="Breadcrumb">
+      <a href="{{ (site.GetPage "/lessons").RelPermalink }}">Lessons</a>
+      {{ if and $track (ne $track.Section "") (ne $track.RelPermalink (site.GetPage "/lessons").RelPermalink) }}<span aria-hidden="true">/</span><a href="{{ $track.RelPermalink }}">{{ $track.Title }}</a>{{ end }}
+      <span aria-hidden="true">/</span><a href="{{ $topic.RelPermalink }}">{{ $topic.Title }}</a>
+    </nav>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.summary }}<p class="lede">{{ . }}</p>{{ end }}
+    {{ $shots := len (.Resources.ByType "image") }}
+    <ul class="lesson-meta" role="list">
+      {{ with .Params.format }}<li>{{ . }}</li>{{ end }}
+      <li>{{ .ReadingTime }} min read</li>
+      {{ if gt $shots 0 }}<li>{{ $shots }} screenshot{{ if ne $shots 1 }}s{{ end }}</li>{{ end }}
+    </ul>
+  </header>
+
+  {{ $toc := .TableOfContents }}
+  {{ $hasToc := gt (len (findRE "<li>" $toc)) 1 }}
+  <div class="lesson-layout{{ if $hasToc }} has-toc{{ end }}">
+    {{ if $hasToc }}
+    <aside class="toc" aria-label="On this page">
+      <p class="toc-label">On this page</p>
+      {{ $toc }}
+    </aside>
+    {{ end }}
+    <div class="prose lesson-body">
+      {{ .Content }}
+    </div>
+  </div>
+
+  {{ $pages := $topic.Pages.ByWeight }}
+  {{ $prev := "" }}{{ $next := "" }}{{ $found := false }}
+  {{ range $pages }}
+    {{ if $found }}{{ if not $next }}{{ $next = . }}{{ end }}
+    {{ else if eq .RelPermalink $.RelPermalink }}{{ $found = true }}
+    {{ else }}{{ $prev = . }}{{ end }}
+  {{ end }}
+  {{ if or $prev $next }}
+  <nav class="pager lesson-pager" aria-label="More in {{ $topic.Title }}">
+    {{ with $prev }}<a class="prev" href="{{ .RelPermalink }}"><span>Previous in {{ $topic.Title }}</span>{{ .Title }}</a>{{ end }}
+    {{ with $next }}<a class="next" href="{{ .RelPermalink }}"><span>Next in {{ $topic.Title }}</span>{{ .Title }}</a>{{ end }}
+  </nav>
+  {{ end }}
+</article>
+{{ end }}
