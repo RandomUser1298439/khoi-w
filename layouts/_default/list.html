@@ -1,8 +1,10 @@
 {{ define "main" }}
 <header class="page-head sec-{{ .Section }}">
+  {{ with .Parent }}{{ if not .IsHome }}<p class="crumb"><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>{{ end }}{{ end }}
   <h1>{{ .Title }}</h1>
   {{ with .Params.summary }}<p class="lede">{{ . }}</p>{{ end }}
 </header>
+{{ with .Content }}<div class="prose section-intro">{{ . }}</div>{{ end }}
 <ol class="index sec-{{ .Section }}" role="list">
   {{ range .Pages.ByWeight }}
   <li>
@@ -10,6 +12,7 @@
       <span class="t">{{ .Title }}</span>
       {{ with .Params.port }}<span class="port">{{ . }}</span>{{ end }}
       {{ with .Params.tactic }}<span class="tactic">{{ . }}</span>{{ end }}
+      {{ if .IsSection }}<span class="tactic">{{ len .RegularPagesRecursive }} {{ if eq (len .RegularPagesRecursive) 1 }}lesson{{ else }}lessons{{ end }}</span>{{ end }}
     </a>
   </li>
   {{ end }}

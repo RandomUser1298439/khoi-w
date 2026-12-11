@@ -17,9 +17,11 @@
   --tcp: #e7e6ff;      /* baseline */
   --udp: #daeeff;      /* investigations */
   --http: #e4ffc7;     /* detections */
+  --arp: #faf0d7;      /* lessons */
   --tcp-edge: #8b86e0;
   --udp-edge: #5e9fd6;
   --http-edge: #79b545;
+  --arp-edge: #c9a24d;
   --code-bg: #f2f3f6;
   --measure: 68ch;
   --head: "Archivo", "Helvetica Neue", Arial, sans-serif;
@@ -118,6 +120,10 @@ h2 { font-size: 1.6rem; font-weight: 700; font-stretch: 108%; letter-spacing: -.
 .sec-baseline.index a:hover { background: var(--tcp); }
 .sec-security-operations.index a:hover { background: var(--udp); }
 .sec-detection-engineering.index a:hover { background: var(--http); }
+.sec-lessons.index a { border-left-color: var(--arp-edge); }
+.sec-lessons.index a:hover { background: var(--arp); }
+.section-intro { margin: 0 0 2.5rem; color: #343c4b; }
+.prose p, .prose li { overflow-wrap: anywhere; }
 
 /* Writeups */
 .writeup .page-head { border-bottom: 1px solid var(--rule); margin-bottom: 2.25rem; padding-bottom: 1.75rem; }
@@ -129,6 +135,9 @@ h2 { font-size: 1.6rem; font-weight: 700; font-stretch: 108%; letter-spacing: -.
 .sec-baseline .facts span { background: var(--tcp); }
 .sec-security-operations .facts span { background: var(--udp); }
 .sec-detection-engineering .facts span { background: var(--http); }
+.prose table { border-collapse: collapse; font: .92rem/1.4 var(--head); display: block; overflow-x: auto; }
+.prose th, .prose td { border: 1px solid var(--rule); padding: .45rem .6rem; text-align: left; vertical-align: top; }
+.prose th { background: var(--arp); }
 .pair { margin: 1rem 0 0; font: 500 1rem/1.4 var(--head); color: var(--muted); }
 .pair a { font-weight: 700; }
 
