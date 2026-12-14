@@ -347,7 +347,8 @@ h2 { font-size: 1.6rem; font-weight: 700; font-stretch: 108%; letter-spacing: -.
 
 /* ================= Night theme =================
    A sunless, cloud-covered night over a neon city. The background is one
-   image (static/images/night-city.webp) pinned behind the page. No box behind
+   sky (static/images/night-sky.webp) pinned behind the page, with the skyline
+   (night-skyline.webp) only at the bottom of each page. No box behind
    the text: a soft darkening and a shadow around each line keep it readable. */
 :root {
   --paper: transparent;
@@ -370,8 +371,16 @@ body::before {
   background:
     radial-gradient(ellipse 60% 55% at 40% 35%, rgba(4,6,6,.55), transparent 70%),
     linear-gradient(180deg, transparent 55%, rgba(4,6,6,.35) 100%),
-    url("../images/night-city.webp") center bottom / cover no-repeat,
+    url("../images/night-sky.webp") center top / cover no-repeat,
     #050807;
+}
+/* the skyline sits at the very bottom of the page, under the footer, and
+   scrolls with it, so it is only in view once you reach the end */
+body { position: relative; min-height: 100vh; padding-bottom: clamp(9rem, 24vw, 22rem); }
+body::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; z-index: -1; pointer-events: none;
+  height: clamp(12rem, 26vw, 26rem);
+  background: url("../images/night-skyline.webp") center bottom / cover no-repeat;
 }
 .hero h1 { text-shadow: 0 1px 2px rgba(0,0,0,.9), 0 0 30px rgba(63,255,200,.22), 0 0 80px rgba(166,240,74,.16); }
 .lede, .section-intro, .track-sum { color: #c3ccdd; }
