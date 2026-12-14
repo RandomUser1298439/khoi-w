@@ -5,31 +5,7 @@
   <p class="lede">Cybersecurity practitioner working across security operations, detection engineering, security engineering and digital forensics. These are my writeups: how the protocols behave, how the activity gets investigated, and how it gets detected.</p>
 </section>
 
-<section class="matrix" aria-labelledby="matrix-h">
-  <h2 id="matrix-h">Labs by tactic</h2>
-  <p class="section-note">Every lab, in attack order from first contact onward. Each one covers the attack, how it gets investigated, and the detection built to catch it.</p>
-  {{ $labs := (site.GetPage "/labs").RegularPagesRecursive }}
-  {{ $tactics := slice }}
-  {{ range $labs }}{{ $tactics = $tactics | append .Parent }}{{ end }}
-  {{ $order := slice }}
-  {{ range sort ($tactics | uniq) "Weight" }}{{ if not (in $order .Title) }}{{ $order = $order | append .Title }}{{ end }}{{ end }}
-  <table>
-    <thead>
-      <tr><th scope="col">Tactic</th><th scope="col" class="lab">Lab</th><th scope="col" class="pf">Platform</th></tr>
-    </thead>
-    <tbody>
-      {{ range $t := $order }}
-        {{ range $labs.ByWeight }}{{ if eq .Parent.Title $t }}
-        <tr>
-          <th scope="row">{{ $t }}</th>
-          <td class="lab"><a href="{{ .RelPermalink }}">{{ .Title }}</a></td>
-          <td class="pf">{{ with .Parent.Parent }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</td>
-        </tr>
-        {{ end }}{{ end }}
-      {{ end }}
-    </tbody>
-  </table>
-</section>
+
 
 {{ with site.GetPage "/labs" }}{{ if .RegularPagesRecursive }}
 <section class="labs-home" aria-labelledby="labs-h">
@@ -56,6 +32,33 @@
   <p class="all-labs"><a href="{{ .RelPermalink }}">Browse all labs</a></p>
 </section>
 {{ end }}{{ end }}
+
+<section class="matrix" aria-labelledby="matrix-h">
+  <h2 id="matrix-h">Labs by tactic</h2>
+  <p class="section-note">Every lab, in attack order from first contact onward. Each one covers the attack, how it gets investigated, and the detection built to catch it.</p>
+  {{ $labs := (site.GetPage "/labs").RegularPagesRecursive }}
+  {{ $tactics := slice }}
+  {{ range $labs }}{{ $tactics = $tactics | append .Parent }}{{ end }}
+  {{ $order := slice }}
+  {{ range sort ($tactics | uniq) "Weight" }}{{ if not (in $order .Title) }}{{ $order = $order | append .Title }}{{ end }}{{ end }}
+  <table>
+    <thead>
+      <tr><th scope="col">Tactic</th><th scope="col" class="lab">Lab</th><th scope="col" class="pf">Platform</th></tr>
+    </thead>
+    <tbody>
+      {{ range $t := $order }}
+        {{ range $labs.ByWeight }}{{ if eq .Parent.Title $t }}
+        <tr>
+          <th scope="row">{{ $t }}</th>
+          <td class="lab"><a href="{{ .RelPermalink }}">{{ .Title }}</a></td>
+          <td class="pf">{{ with .Parent.Parent }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</td>
+        </tr>
+        {{ end }}{{ end }}
+      {{ end }}
+    </tbody>
+  </table>
+</section>
+
 
 <section class="baseline" aria-labelledby="base-h">
   <h2 id="base-h">Baseline technical knowledge</h2>
