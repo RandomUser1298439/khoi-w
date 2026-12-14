@@ -26,6 +26,32 @@
   </table>
 </section>
 
+{{ with site.GetPage "/labs" }}{{ if .RegularPagesRecursive }}
+<section class="labs-home" aria-labelledby="labs-h">
+  <h2 id="labs-h"><a href="{{ .RelPermalink }}">Labs</a></h2>
+  <p class="section-note">Small, focused labs, one technique each, grouped by platform. Browse by platform or start with the newest.</p>
+  <ul class="platforms" role="list">
+    {{ range .Sections.ByWeight }}
+      {{ $group := . }}
+      {{ if .Sections }}
+        {{ range .Sections.ByWeight }}
+        <li><a href="{{ .RelPermalink }}"><span class="grp">{{ $group.Title }}</span><span class="pf">{{ .Title }}</span><span class="count">{{ partial "labs-count.html" . }}</span></a></li>
+        {{ end }}
+      {{ else }}
+        <li><a href="{{ .RelPermalink }}"><span class="grp">&nbsp;</span><span class="pf">{{ .Title }}</span><span class="count">{{ partial "labs-count.html" . }}</span></a></li>
+      {{ end }}
+    {{ end }}
+  </ul>
+  <h3 class="latest-h">Latest labs</h3>
+  <ol class="lab-latest" role="list">
+    {{ range first 6 .RegularPagesRecursive.ByDate.Reverse }}
+    <li><a href="{{ .RelPermalink }}"><span class="t">{{ .Title }}</span><span class="path">{{ partial "labs-path.html" . }}</span>{{ if not .Date.IsZero }}<span class="d">{{ .Date.Format "Jan 2" }}</span>{{ end }}</a></li>
+    {{ end }}
+  </ol>
+  <p class="all-labs"><a href="{{ .RelPermalink }}">Browse all labs</a></p>
+</section>
+{{ end }}{{ end }}
+
 <section class="baseline" aria-labelledby="base-h">
   <h2 id="base-h">Baseline technical knowledge</h2>
   <p class="section-note">How the common protocols work on the wire, with packet captures. Start with the <a href="{{ (site.GetPage "/baseline/read-me").RelPermalink }}">read me</a> to see how much of this section applies to you.</p>

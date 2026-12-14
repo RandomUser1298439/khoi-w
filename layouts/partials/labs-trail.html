@@ -1,0 +1,14 @@
+{{/* Breadcrumb from the Labs root down to this page's parent. */}}
+{{ $root := site.GetPage "/labs" }}
+{{ if ne .RelPermalink $root.RelPermalink }}
+<nav class="trail lab-trail" aria-label="Breadcrumb">
+  {{ $first := true }}
+  {{ range .Ancestors.Reverse }}
+    {{ if and (not .IsHome) (hasPrefix .RelPermalink $root.RelPermalink) }}
+      {{ if not $first }}<span aria-hidden="true">/</span>{{ end }}
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{ $first = false }}
+    {{ end }}
+  {{ end }}
+</nav>
+{{ end }}

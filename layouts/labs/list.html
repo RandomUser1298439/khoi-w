@@ -1,0 +1,40 @@
+{{ define "main" }}
+<header class="lab-head list-head">
+  {{ partial "labs-trail.html" . }}
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.summary }}<p class="lede">{{ . }}</p>{{ end }}
+  <ul class="lab-meta" role="list"><li>{{ partial "labs-count.html" . }}</li></ul>
+</header>
+
+{{ with .Sections.ByWeight }}
+<div class="lab-groups">
+  {{ range . }}
+  <section class="lab-group">
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="count">{{ partial "labs-count.html" . }}</span></h2>
+    {{ with .Sections.ByWeight }}
+    <ul class="lab-subs" role="list">
+      {{ range . }}<li><a href="{{ .RelPermalink }}"><span class="t">{{ .Title }}</span><span class="count">{{ partial "labs-count.html" . }}</span></a></li>{{ end }}
+    </ul>
+    {{ end }}
+    {{ with .RegularPages.ByWeight }}
+    <ul class="lab-links" role="list">
+      {{ range first 6 . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+    </ul>
+    {{ end }}
+  </section>
+  {{ end }}
+</div>
+{{ end }}
+
+{{ with .RegularPages.ByWeight }}
+<ol class="lab-rows" role="list">
+  {{ range . }}
+  <li><a href="{{ .RelPermalink }}">
+    <span class="t">{{ .Title }}</span>
+    {{ with .Params.summary }}<span class="s">{{ . }}</span>{{ end }}
+    {{ if not .Date.IsZero }}<span class="d">{{ .Date.Format "Jan 2, 2006" }}</span>{{ end }}
+  </a></li>
+  {{ end }}
+</ol>
+{{ end }}
+{{ end }}

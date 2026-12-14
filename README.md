@@ -35,3 +35,31 @@ Body text here.
 - Baseline protocol pages use `port: "22/tcp"` instead.
 
 Commit to `main` and the site rebuilds and redeploys on its own in about a minute.
+
+## Adding a lab
+
+Labs are small, one-technique writeups nested by platform under `content/labs/`. Drop a folder in the right place and the Labs pages, counts and the home page's "Latest labs" list update on their own:
+
+```
+content/labs/cloud/aws/identity/creating-access-keys/
+├── index.md
+└── images/
+    └── console.webp
+```
+
+```
+---
+title: "IAM: Creating Access Keys"
+date: 2026-12-14
+weight: 2
+summary: "One line on what the lab shows."
+---
+
+## Red Team
+## Blue Team
+## Detection
+```
+
+- `date` drives the home page's "Latest labs" list (newest first).
+- `weight` sets the order inside its folder.
+- A new folder level (for example `content/labs/windows/kerberos/`) needs an `_index.md` with just a `title` and `weight`.

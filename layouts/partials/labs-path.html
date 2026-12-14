@@ -1,0 +1,9 @@
+{{- /* "Cloud / AWS / Identity" for a lab page: its sections below the Labs root. */ -}}
+{{- $root := site.GetPage "/labs" -}}
+{{- $parts := slice -}}
+{{- range .Ancestors.Reverse -}}
+  {{- if and (not .IsHome) (ne .RelPermalink $root.RelPermalink) (hasPrefix .RelPermalink $root.RelPermalink) -}}
+    {{- $parts = $parts | append .Title -}}
+  {{- end -}}
+{{- end -}}
+{{- delimit $parts " / " -}}
