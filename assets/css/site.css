@@ -344,3 +344,70 @@ h2 { font-size: 1.6rem; font-weight: 700; font-stretch: 108%; letter-spacing: -.
 .by-tactic td.lab .pf { font: 400 .78rem/1 var(--mono); color: var(--icmp-ink); white-space: nowrap; }
 .by-tactic tbody tr:hover td.lab { background: var(--paper); }
 @media (max-width: 40rem) { .by-tactic tbody tr { grid-template-columns: 1fr; } }
+
+/* ================= Night theme =================
+   A sunless, cloud-covered night over a neon city. The background is one
+   image (static/images/night-city.webp) pinned behind the page; the band
+   behind the text column is darkened so prose stays readable. */
+:root {
+  --paper: transparent;
+  --ink: #eef2ff;
+  --muted: #9aa6bd;
+  --rule: rgba(255,255,255,.12);
+  --link: #7fe9ff;
+  --code-bg: rgba(255,255,255,.08);
+  --tcp: rgba(139,134,224,.16);  --tcp-edge: #a9a4ff;
+  --udp: rgba(54,215,255,.13);   --udp-edge: #36d7ff;
+  --http: rgba(121,181,69,.16);  --http-edge: #8fdc5a;
+  --arp: rgba(255,174,66,.13);   --arp-edge: #ffae42;
+  --icmp: rgba(255,61,139,.13);  --icmp-edge: #ff3d8b;  --icmp-ink: #ff9cc6;
+  color-scheme: dark;
+}
+html { background: #05070d; }
+body { background: transparent; color: var(--ink); }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(4,6,11,.05) 0%, rgba(4,6,11,.74) 18%, rgba(4,6,11,.74) 82%, rgba(4,6,11,.05) 100%),
+    url("../images/night-city.webp") center bottom / cover no-repeat,
+    #05070d;
+}
+.hero h1 { text-shadow: 0 0 30px rgba(54,215,255,.30), 0 0 70px rgba(255,61,139,.22); }
+.lede, .section-intro, .track-sum { color: #c3ccdd; }
+.masthead nav a[aria-current] { border-bottom-color: #36d7ff; }
+
+/* tiles and rows: see-through neon glass */
+.platforms a, .by-tactic td.lab a, .protocols a, .lab-subs a, .lab-latest a, .lab-rows a, .index a, .lesson-rows a, .lab-head, .lesson-head, .facts span { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.platforms a, .by-tactic td.lab a { border-left-color: var(--icmp-edge); color: #fff; }
+.platforms a:hover, .by-tactic td.lab a:hover, .lab-subs a:hover { background: rgba(255,61,139,.26); }
+.platforms .grp, .by-tactic td.lab .pf { color: var(--icmp-ink); }
+.protocols a { background: rgba(54,215,255,.12); color: #fff; }
+.protocols a:hover { background: rgba(54,215,255,.24); }
+.lab-latest a, .lab-rows a { border-left-color: #36d7ff; background: rgba(6,10,18,.55); }
+.lab-latest a:hover, .lab-rows a:hover { background: rgba(54,215,255,.12); }
+.lab-latest, .matrix thead th, .index, .topic-page, .track, .topic-card h2, .toc, .lab-group { border-top-color: var(--ink); }
+.matrix thead th { border-bottom-color: var(--ink); }
+.matrix td { border-color: transparent; }
+.matrix tbody th { border-bottom-color: var(--rule); }
+.sec-baseline.index a:hover { background: rgba(139,134,224,.28); }
+
+/* lab and lesson headers */
+.lab-head { background: rgba(255,61,139,.12); }
+.lab-trail, .lab-trail a { color: var(--icmp-ink); }
+.lab-meta li { background: rgba(6,10,18,.6); border-color: rgba(255,61,139,.35); color: #ffc3dd; }
+.lesson-head { background: rgba(255,174,66,.11); }
+.trail, .trail a { color: #ffd08a; }
+.lesson-meta li { background: rgba(6,10,18,.6); border-color: rgba(255,174,66,.35); color: #ffd9a3; }
+.lesson-body blockquote, .philosophy { background: rgba(255,174,66,.08); border-color: rgba(255,174,66,.28); border-left-color: var(--arp-edge); }
+.lesson-body blockquote p:first-child strong:only-child { color: #ffd08a; }
+.lesson-rows a::before { color: #c9a24d; }
+.lesson-links a:hover { background: rgba(255,174,66,.14); }
+.lab-links a:hover { background: rgba(255,61,139,.14); }
+
+/* prose */
+.prose th { background: rgba(255,174,66,.14); }
+.prose pre { background: rgba(3,5,10,.85); border: 1px solid var(--rule); }
+.prose figure img { border-color: var(--rule); }
+.lab-body h2::before { background: var(--icmp-edge); }
+.toc a:hover { border-left-color: var(--icmp-edge); }
+.skip { background: #eef2ff; color: #05070d; }
