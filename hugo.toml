@@ -17,14 +17,6 @@ enableRobotsTXT = true
   pageRef = "/baseline"
   weight = 1
 [[menu.main]]
-  name = "Investigations"
-  pageRef = "/security-operations"
-  weight = 2
-[[menu.main]]
-  name = "Detections"
-  pageRef = "/detection-engineering"
-  weight = 3
-[[menu.main]]
   name = "Labs"
   pageRef = "/labs"
   weight = 4

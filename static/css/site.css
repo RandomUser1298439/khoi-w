@@ -324,3 +324,8 @@ h2 { font-size: 1.6rem; font-weight: 700; font-stretch: 108%; letter-spacing: -.
 .lab-rows .s { grid-column: 1; color: var(--muted); font-size: .98rem; line-height: 1.45; margin-top: .2rem; }
 .lab-rows .d { grid-column: 2; grid-row: 1; font: 400 .82rem/1.6 var(--mono); color: var(--muted); }
 .lab-head.list-head { margin-bottom: 2.5rem; }
+.matrix td.lab { background: var(--icmp); }
+.matrix td.pf { background: var(--paper); }
+.matrix td.pf a { font: 500 .95rem/1.3 var(--mono); color: var(--muted); font-stretch: 100%; }
+.matrix tbody tr:hover td.lab { background: #f6cdfb; }
+@media (max-width: 40rem) { .matrix td.pf { border-left: 4px solid var(--paper); } }

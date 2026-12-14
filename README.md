@@ -1,47 +1,19 @@
 # khoi-w
 
-Source for my writeups site: protocol baselines, investigations, and detections.
+Source for my writeups site: protocol baselines, labs (attack, investigation and detection), and lessons.
 
 Live at https://randomuser1298439.github.io/khoi-w/
 
-## Adding a writeup
+## Adding a baseline page
 
-Each writeup is a folder with an `index.md` and an `images/` folder:
-
-```
-content/detection-engineering/my-new-detection/
-├── index.md
-└── images/
-    └── alert-fired.png
-```
-
-`index.md` starts with a short header, then the writeup in Markdown:
-
-```
----
-title: "My New Detection"
-weight: 5
-tactic: "Lateral Movement"
-pair: "/security-operations/my-new-investigation/"
----
-
-Body text here.
-
-![alert fired](images/alert-fired.png)
-```
-
-- `weight` sets the order in its section (lower comes first).
-- `tactic` and `pair` are only for investigation and detection writeups. `pair` links the two writeups for the same activity, and the home page matrix is built from the investigations that have one.
-- Baseline protocol pages use `port: "22/tcp"` instead.
-
-Commit to `main` and the site rebuilds and redeploys on its own in about a minute.
+Baseline protocol pages live in `content/baseline/<protocol>/index.md` with an `images/` folder, and use `port: "22/tcp"` in the header.
 
 ## Adding a lab
 
-Labs are small, one-technique writeups nested by platform under `content/labs/`. Drop a folder in the right place and the Labs pages, counts and the home page's "Latest labs" list update on their own:
+Every lab is one page per technique, nested as platform, then ATT&CK tactic, under `content/labs/` (for example `os/windows/credential-access/` or `cloud/aws/persistence/`). Drop a folder in the right place and the Labs pages, counts, the home page's "Labs by tactic" table and the "Latest labs" list update on their own:
 
 ```
-content/labs/cloud/aws/identity/creating-access-keys/
+content/labs/cloud/aws/persistence/creating-access-keys/
 ├── index.md
 └── images/
     └── console.webp
@@ -60,6 +32,8 @@ summary: "One line on what the lab shows."
 ## Detection
 ```
 
+Commit to `main` and the site rebuilds and redeploys on its own in about a minute.
+
 - `date` drives the home page's "Latest labs" list (newest first).
 - `weight` sets the order inside its folder.
-- A new folder level (for example `content/labs/windows/kerberos/`) needs an `_index.md` with just a `title` and `weight`.
+- A new folder level needs an `_index.md` with a `title` and `weight`. Tactic folders use ATT&CK order as their weight (Reconnaissance 1, Initial Access 3, Execution 4, Persistence 5, Privilege Escalation 6, Stealth 7, Defense Impairment 8, Credential Access 9, Discovery 10, Lateral Movement 11, Collection 12, Command and Control 13, Exfiltration 14, Impact 15) so they sort in attack order.

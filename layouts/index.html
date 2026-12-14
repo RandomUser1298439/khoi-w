@@ -1,5 +1,4 @@
 {{ define "main" }}
-{{ $inv := where site.RegularPages "Section" "security-operations" }}
 {{ $base := (site.GetPage "/baseline").Pages.ByWeight }}
 <section class="hero">
   <h1>Khoi Wieringa</h1>
@@ -7,20 +6,26 @@
 </section>
 
 <section class="matrix" aria-labelledby="matrix-h">
-  <h2 id="matrix-h">Investigate it, then detect it</h2>
-  <p class="section-note">Each attack technique has two writeups: the investigation that works the activity, and the detection built to catch it next time. Rows follow the attack from first contact to persistence.</p>
+  <h2 id="matrix-h">Labs by tactic</h2>
+  <p class="section-note">Every lab, in attack order from first contact onward. Each one covers the attack, how it gets investigated, and the detection built to catch it.</p>
+  {{ $labs := (site.GetPage "/labs").RegularPagesRecursive }}
+  {{ $tactics := slice }}
+  {{ range $labs }}{{ $tactics = $tactics | append .Parent }}{{ end }}
+  {{ $order := slice }}
+  {{ range sort ($tactics | uniq) "Weight" }}{{ if not (in $order .Title) }}{{ $order = $order | append .Title }}{{ end }}{{ end }}
   <table>
     <thead>
-      <tr><th scope="col">Tactic</th><th scope="col" class="inv">Investigation</th><th scope="col" class="det">Detection</th></tr>
+      <tr><th scope="col">Tactic</th><th scope="col" class="lab">Lab</th><th scope="col" class="pf">Platform</th></tr>
     </thead>
     <tbody>
-      {{ range $inv.ByWeight }}
-        {{ $det := site.GetPage .Params.pair }}
+      {{ range $t := $order }}
+        {{ range $labs.ByWeight }}{{ if eq .Parent.Title $t }}
         <tr>
-          <th scope="row">{{ .Params.tactic }}</th>
-          <td class="inv"><a href="{{ .RelPermalink }}">{{ .Title }}</a></td>
-          <td class="det">{{ with $det }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</td>
+          <th scope="row">{{ $t }}</th>
+          <td class="lab"><a href="{{ .RelPermalink }}">{{ .Title }}</a></td>
+          <td class="pf">{{ with .Parent.Parent }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</td>
         </tr>
+        {{ end }}{{ end }}
       {{ end }}
     </tbody>
   </table>
@@ -28,8 +33,8 @@
 
 {{ with site.GetPage "/labs" }}{{ if .RegularPagesRecursive }}
 <section class="labs-home" aria-labelledby="labs-h">
-  <h2 id="labs-h"><a href="{{ .RelPermalink }}">Labs</a></h2>
-  <p class="section-note">Small, focused labs, one technique each, grouped by platform. Browse by platform or start with the newest.</p>
+  <h2 id="labs-h"><a href="{{ .RelPermalink }}">By platform</a></h2>
+  <p class="section-note">Browse by platform or start with the newest.</p>
   <ul class="platforms" role="list">
     {{ range .Sections.ByWeight }}
       {{ $group := . }}

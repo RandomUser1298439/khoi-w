@@ -20,6 +20,7 @@
     <ul class="lab-links" role="list">
       {{ range first 6 . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
     </ul>
+    {{ if gt (len .) 6 }}<p class="all-labs"><a href="{{ (index . 0).Parent.RelPermalink }}">All {{ len . }} labs</a></p>{{ end }}
     {{ end }}
   </section>
   {{ end }}
