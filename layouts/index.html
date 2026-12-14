@@ -35,25 +35,29 @@
 
 <section class="matrix" aria-labelledby="matrix-h">
   <h2 id="matrix-h">Labs by tactic</h2>
-  <p class="section-note">Every lab, in attack order from first contact onward. Each one covers the attack, how it gets investigated, and the detection built to catch it.</p>
+  <p class="section-note">Each tactic in attack order from first contact onward, with every lab that falls under it. Each lab covers the attack, how it gets investigated, and the detection built to catch it.</p>
   {{ $labs := (site.GetPage "/labs").RegularPagesRecursive }}
   {{ $tactics := slice }}
   {{ range $labs }}{{ $tactics = $tactics | append .Parent }}{{ end }}
   {{ $order := slice }}
   {{ range sort ($tactics | uniq) "Weight" }}{{ if not (in $order .Title) }}{{ $order = $order | append .Title }}{{ end }}{{ end }}
-  <table>
+  <table class="by-tactic">
     <thead>
-      <tr><th scope="col">Tactic</th><th scope="col" class="lab">Lab</th><th scope="col" class="pf">Platform</th></tr>
+      <tr><th scope="col">Tactic</th><th scope="col" class="lab">Labs</th></tr>
     </thead>
     <tbody>
       {{ range $t := $order }}
-        {{ range $labs.ByWeight }}{{ if eq .Parent.Title $t }}
+        {{ $n := 0 }}{{ range $labs }}{{ if eq .Parent.Title $t }}{{ $n = add $n 1 }}{{ end }}{{ end }}
         <tr>
-          <th scope="row">{{ $t }}</th>
-          <td class="lab"><a href="{{ .RelPermalink }}">{{ .Title }}</a></td>
-          <td class="pf">{{ with .Parent.Parent }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</td>
+          <th scope="row">{{ $t }}<span class="n">{{ $n }} {{ if eq $n 1 }}lab{{ else }}labs{{ end }}</span></th>
+          <td class="lab">
+            <ul role="list">
+              {{ range $labs.ByWeight }}{{ if eq .Parent.Title $t }}
+              <li><a href="{{ .RelPermalink }}"><span class="t">{{ .Title }}</span>{{ with .Parent.Parent }}<span class="pf">{{ .Title }}</span>{{ end }}</a></li>
+              {{ end }}{{ end }}
+            </ul>
+          </td>
         </tr>
-        {{ end }}{{ end }}
       {{ end }}
     </tbody>
   </table>
