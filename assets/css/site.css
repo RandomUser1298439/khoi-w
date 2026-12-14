@@ -424,3 +424,19 @@ body::after {
 
 /* readability without a box: a soft shadow around text over the scene */
 .hero .lede, h1, h2, h3, .section-note, .lede, .prose p, .prose li, .prose h4, .matrix tbody th, .toc, .crumb, .trail, .pager a, .foot, .masthead { text-shadow: 0 1px 2px rgba(0,0,0,.9), 0 0 18px rgba(0,0,0,.85); }
+
+/* Write-ups use the full content width, left to right, instead of a narrow column */
+.writeup .prose, .lesson-body, .lab-body, .prose { max-width: none; }
+.pager { max-width: none; }
+@media (min-width: 64rem) { .prose figure { width: auto; max-width: 100%; } }
+.writeup .page-head { max-width: none; }
+/* wider page, and the "On this page" links sit in a row above the text instead of a sidebar */
+.masthead, main, .foot { max-width: 88rem; }
+.lesson-layout.has-toc { display: block; }
+@media (min-width: 70rem) { .lesson-layout.has-toc .toc { position: static; } }
+.toc { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1.25rem; margin-bottom: 2.25rem; padding: .9rem 0 1rem; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.toc-label { margin: 0; }
+.toc ul { display: flex; flex-wrap: wrap; gap: .4rem .5rem; }
+.toc nav, .toc #TableOfContents { display: contents; }
+.toc a { border-left: 0; padding: .35rem .7rem; background: var(--icmp); color: var(--ink); }
+.toc a:hover { background: rgba(150,235,90,.22); color: var(--ink); }
