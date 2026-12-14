@@ -39,8 +39,6 @@ event.action: "AttachUserPolicy"
 
 ![Schedule rule: runs every 5 minutes](images/schedule-rule.webp)
 
-![Alert: Policy attached to AWS User](images/alert-policy-attached.webp)
-
 Although a general policy attached is not useful information, policies attached to an account with other heuristic indicators would be a higher fidelity route. In this case we will opt for the basic addition.
 
 ```
@@ -50,3 +48,5 @@ event.action: "CreatePolicy"
 ![Custom query rule: CreatePolicy](images/custom-query-rule-createpolicy.webp)
 
 ![About rule: Policy Created in AWS](images/about-rule-createpolicy.webp)
+
+![Alerts: Policy Created in AWS and Policy attached to AWS User](images/alerts-both-rules.webp)
