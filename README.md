@@ -37,3 +37,4 @@ Commit to `main` and the site rebuilds and redeploys on its own in about a minut
 - `date` drives the home page's "Latest labs" list (newest first).
 - `weight` sets the order inside its folder.
 - A new folder level needs an `_index.md` with a `title` and `weight`. Tactic folders use ATT&CK order as their weight (Reconnaissance 1, Initial Access 3, Execution 4, Persistence 5, Privilege Escalation 6, Stealth 7, Defense Impairment 8, Credential Access 9, Discovery 10, Lateral Movement 11, Collection 12, Command and Control 13, Exfiltration 14, Impact 15) so they sort in attack order.
+- A lab that runs through several tactics (a full compromise and its investigation) goes in that platform's `full-labs/` folder (weight 16) instead of a single tactic, for example `cloud/aws/full-labs/aws-comp-1/`.

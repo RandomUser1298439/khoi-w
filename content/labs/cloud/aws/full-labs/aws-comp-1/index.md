@@ -2,6 +2,8 @@
 title: "AWS Comp 1"
 date: 2026-12-14
 weight: 1
+aliases:
+  - /labs/cloud/aws/initial-access/aws-comp-1/
 summary: "Leaked access keys to an admin user, persistence through a new AWS_Support user, an EC2 launch, and the CloudTrail investigation that follows it."
 ---
 
